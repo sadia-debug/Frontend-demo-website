@@ -1,0 +1,193 @@
+/* =========================
+FOLDER STRUCTURE
+========================= */
+
+project/
+│
+├── css/
+│   └── style.css
+├── js/
+│   ├── login.js
+│   ├── register.js
+│   ├── otp.js
+│   ├── forgot.js
+│   └── terms.js
+│
+├── login.html
+├── register.html
+├── otp.html
+├── forgot.html
+├── terms.html
+
+
+/* =========================
+LOGIN.HTML (UNCHANGED UI)
+========================= */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Form</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="login-box">
+    <h2>Login</h2>
+    <p id="error"></p>
+
+    <form id="loginForm">
+        <div class="input-box">
+            <input type="text" id="username" placeholder="Username or Email">
+        </div>
+
+        <div class="input-box">
+            <input type="password" id="password" placeholder="Password">
+            <button type="button" id="toggle">Show</button>
+        </div>
+
+        <div class="remember">
+            <label><input type="checkbox" id="remember"> Remember Me</label>
+            <a href="forgot.html">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn" id="loginBtn">Login</button>
+
+        <div class="register">
+            Don't have an account?
+            <a href="register.html">Register</a>
+        </div>
+    </form>
+</div>
+
+<script src="js/login.js"></script>
+</body>
+</html>
+
+
+/* =========================
+STYLE.CSS (ALL DESIGN SAME)
+========================= */
+body{
+    margin:0;
+    padding:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg, #2980b9, #6dd5fa, #ffffff);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.login-box{
+    width:350px;
+    padding:30px;
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.login-box h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.input-box{
+    margin-bottom:15px;
+}
+
+.input-box input{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.remember{
+    display:flex;
+    justify-content:space-between;
+}
+
+.btn{
+    width:100%;
+    padding:10px;
+    background:#2980b9;
+    color:#fff;
+    border:none;
+}
+
+
+/* =========================
+LOGIN.JS (SAME LOGIC)
+========================= */
+const form = document.getElementById("loginForm");
+const username = document.getElementById("username");
+const password = document.getElementById("password");
+const error = document.getElementById("error");
+const btn = document.getElementById("loginBtn");
+const toggle = document.getElementById("toggle");
+const remember = document.getElementById("remember");
+
+if(toggle){
+toggle.addEventListener("click", () => {
+    if(password.type === "password"){
+        password.type = "text";
+        toggle.innerText = "Hide";
+    } else {
+        password.type = "password";
+        toggle.innerText = "Show";
+    }
+});
+}
+
+if(form){
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let user = username.value.trim();
+    let pass = password.value.trim();
+
+    error.innerText = "";
+
+    if(user === "" || pass === ""){
+        error.innerText = "Please fill all fields";
+        return;
+    }
+
+    btn.innerText = "Logging in...";
+    btn.disabled = true;
+
+    setTimeout(() => {
+        btn.innerText = "Login";
+        btn.disabled = false;
+        alert("Login Successful");
+
+        if(remember.checked){
+            localStorage.setItem("user", user);
+        }
+
+    }, 1500);
+});
+}
+
+window.onload = function(){
+    let savedUser = localStorage.getItem("user");
+    if(savedUser){
+        username.value = savedUser;
+        remember.checked = true;
+    }
+};
+
+
+/* =========================
+NOTE
+========================= */
+
+// Same way create:
+// register.html → js/register.js
+// otp.html → js/otp.js
+// forgot.html → js/forgot.js
+// terms.html → js/terms.js
+
+// UI & logic SAME just separated ✔
